@@ -1,114 +1,83 @@
 # Mohammad Rehan — Personal Portfolio
 
-A responsive, accessible personal portfolio built with **React**, **TypeScript**, and **Vite**, configured for free static hosting on **GitHub Pages** with no backend, database, paid service, or external API dependency.
+A responsive, accessible engineering portfolio built with **React**, **TypeScript**, and **Vite**, configured for free static hosting on **GitHub Pages** with no backend, database, paid service, or external API dependency.
 
 ## Local Development
 
-### Prerequisites
-- Node.js 20+ (tested on Node 24)
-- npm 10+
-
-### Run locally
 ```bash
 npm install
 npm run dev
 ```
-Open the local URL printed by Vite (typically `http://localhost:5173/mohammad-rehan-portfolio/`).
 
-### Type-check and build for production
+### Type-check and production build
 ```bash
 npm run typecheck
 npm run build
 npm run preview
 ```
 
-## Placeholders to Replace Before Publishing
+## Configuration
 
 ### 1. GitHub repository name (Vite base path)
-Open **`site.config.ts`** and change **one value** — `repoName`:
+Open **`site.config.ts`** and set `repoName` in one place:
 
 ```ts
 export const SITE_CONFIG = {
-  repoName: 'mohammad-rehan-portfolio', // Change to match your GitHub repo name
-  // Use '' if deploying to a root user site: https://Zoroluf.github.io/
+  repoName: 'mohammad-rehan-portfolio',
+  // Set to '' if deploying to a user root site: https://Zoroluf.github.io/
   ...
 };
 ```
 
-`vite.config.ts` reads `SITE_CONFIG.repoName` automatically and sets Vite's `base` path so assets, the favicon, and the CV PDF resolve correctly on GitHub Pages.
+`vite.config.ts` reads `SITE_CONFIG.repoName` automatically so all assets, favicon, and the CV PDF resolve cleanly on GitHub Pages.
 
-### 2. Project repository URLs
-Open **`src/data/projects.ts`** and replace each placeholder string with your real GitHub repository URL:
+### 2. Project Order & Verified Repository URLs
+All 8 projects live in **`src/data/projects.ts`** in exhibition order:
 
-| Project | Placeholder to replace |
-| --- | --- |
-| Tiny ImageNet Image Classification | `REPLACE_WITH_TINY_IMAGENET_REPOSITORY_URL` |
-| AQUIFER AI — Groundwater Analytics | `REPLACE_WITH_AQUIFER_AI_REPOSITORY_URL` |
-| AI-Powered Customer Support & Solution Guidance Agent | `REPLACE_WITH_CUSTOMER_SUPPORT_REPOSITORY_URL` |
-| Student Feedback & Restaurant Analytics Dashboards | `REPLACE_WITH_ANALYTICS_DASHBOARDS_REPOSITORY_URL` |
-
-While a value still starts with `REPLACE_WITH_`, the site intentionally avoids creating a broken link and renders a clear **“Add repository URL”** label. Once replaced with a real `https://github.com/...` URL, it automatically becomes a working external link.
+| # | Project | Repository Link Status |
+| --- | --- | --- |
+| 01 | AQUIFER AI — Groundwater Analytics *(Flagship)* | [github.com/Zoroluf/aquifer-ai-premium](https://github.com/Zoroluf/aquifer-ai-premium) |
+| 02 | Tiny ImageNet Image Classification | Coursework repository not published publicly |
+| 03 | GreenVenture — Voice AI Business & Sustainability Adviser | [github.com/Zoroluf/The_last_4_agents_Ai_agentcontest_final](https://github.com/Zoroluf/The_last_4_agents_Ai_agentcontest_final) |
+| 04 | AI-Powered Customer Support & Solution Guidance Agent (RAG) | Source repository not published publicly |
+| 05 | Student Feedback & Restaurant Analytics Dashboards | Internship deliverable — source not published publicly |
+| 06 | Restaurant Management System | Remote repository currently empty — source not published |
+| 07 | Motorcycle Parts and Services Shop Management System | Internship source code not published publicly |
+| 08 | Rash Driving Detection & Steering Control | Undergraduate project documentation not published online |
 
 ### 3. CV PDF
-A valid placeholder PDF is currently located at:
+Your CV PDF is installed at **`public/Mohammad-Rehan-CV.pdf`**. Replace that file (or update `cvFilename` in `site.config.ts`) to publish a newer revision.
 
-```text
-public/Mohammad-Rehan-CV-Placeholder.pdf
-```
+> **Privacy note:** Your phone number is not displayed anywhere in the website HTML. However, the PDF file itself contains the phone number printed in its page 1 header — swap in a redacted copy if you prefer downloads not to include it.
 
-To add your real CV:
-1. Replace `public/Mohammad-Rehan-CV-Placeholder.pdf` with your actual PDF, **or**
-2. Place your PDF in `public/` (e.g., `public/Mohammad-Rehan-CV.pdf`) and update `cvFilename` in `site.config.ts`.
-
-### 4. Favicon & social preview image (optional)
-- Favicon placeholder: `public/favicon.svg`
-- Social sharing preview placeholder: `public/og-placeholder.svg` (for best compatibility with LinkedIn/X scrapers, you can later export a 1200×630 PNG and set an absolute `https://...` URL on `og:image` and `twitter:image` in `index.html`).
-
-### 5. Public contact details
-- Phone number is intentionally omitted for privacy.
-- Email (`rehan97395677@gmail.com`), GitHub (`https://github.com/Zoroluf`), and LinkedIn (`https://linkedin.com/in/mohammad-rehan-h-35220a270`) are configured in `site.config.ts`.
+### 4. Favicon & Social Preview
+- Favicon: `public/favicon.svg`
+- Social sharing preview: `public/og-preview.svg`
 
 ## Publishing to GitHub Pages
 
-1. **Create a GitHub repository** (for example, `mohammad-rehan-portfolio`).
-2. **Confirm `repoName` in `site.config.ts`** matches the repository name exactly (case-sensitive).
-3. **Update `site.config.ts` and `src/data/projects.ts`** with your final URLs and replace the CV PDF in `public/`.
-4. **Push your code to the `main` branch**:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial portfolio release"
-   git branch -M main
-   git remote add origin https://github.com/Zoroluf/<your-repo-name>.git
-   git push -u origin main
-   ```
-5. **Enable GitHub Pages via GitHub Actions**:
-   - Open your repository on GitHub.
-   - Go to **Settings → Pages**.
-   - Under **Build and deployment → Source**, select **GitHub Actions**.
-6. **Deploy**:
-   - The included workflow at `.github/workflows/deploy.yml` runs automatically on every push to `main` (and can also be triggered manually via **Actions → Deploy to GitHub Pages → Run workflow**).
-   - Once complete, your site will be live at `https://Zoroluf.github.io/<your-repo-name>/`.
-
-> **Note:** GitHub Actions runs `npm ci`, so remember to commit `package-lock.json` after running `npm install` locally.
+1. Ensure `repoName` in `site.config.ts` matches your GitHub repository name (case-sensitive).
+2. Commit and push to `main` (including `package-lock.json`).
+3. On GitHub, open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+4. The workflow in `.github/workflows/deploy.yml` builds and deploys automatically on every push to `main`.
 
 ## Project Structure
 
 ```text
-├── .github/workflows/deploy.yml   # Automated GitHub Pages build & deploy
+├── .github/workflows/deploy.yml
 ├── public/
 │   ├── .nojekyll
-│   ├── favicon.svg                # Placeholder favicon
-│   ├── og-placeholder.svg         # Placeholder Open Graph preview image
-│   └── Mohammad-Rehan-CV-Placeholder.pdf
-├── site.config.ts                 # Single source of truth for repoName, CV filename & links
-├── vite.config.ts                 # Reads base path from site.config.ts
-├── index.html                     # Metadata, favicon, social tags
+│   ├── favicon.svg
+│   ├── og-preview.svg
+│   └── Mohammad-Rehan-CV.pdf
+├── site.config.ts
+├── vite.config.ts
+├── index.html
 └── src/
-    ├── components/                # Navbar, Hero, About, Projects, ProjectVisuals, Experience, Skills, Education, Contact, Footer
-    ├── data/                      # Central project & profile data (URL placeholders in projects.ts)
-    ├── hooks/                     # Scroll-reveal hook respecting prefers-reduced-motion
-    ├── styles/                    # Design tokens, global styles, section styles & micro-interactions
+    ├── components/   # Navbar, Hero, StatementBand, Workbench, Projects, FeaturedVisuals, ExperienceSection, Contact, Icons
+    ├── data/         # projects.ts (ordered 01–08), profile.ts
+    ├── hooks/        # useReveal.ts (prefers-reduced-motion safe)
+    ├── styles/       # tokens.css, global.css, sections.css
     ├── App.tsx
     └── main.tsx
 ```

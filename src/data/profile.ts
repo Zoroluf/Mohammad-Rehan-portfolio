@@ -77,9 +77,9 @@ export const EXPERIENCE: ExperienceItem[] = [
     role: 'Cloud Engineer Intern',
     period: 'May 2026 – Sep 2026',
     bullets: [
-      'Deployed and configured AWS EC2 instances using Amazon Linux, Apache, and MySQL.',
-      'Designed a VPC with public and private subnets, route tables, an Internet Gateway, and a NAT Gateway.',
-      'Worked with AWS S3, IAM, RDS, and CloudWatch.',
+      'Deployed and configured AWS EC2 instances on Amazon Linux with Apache and MySQL, setting security groups and HTTP access to host a publicly accessible website.',
+      'Designed a custom VPC with public and private subnets, route tables, an Internet Gateway, and a NAT Gateway to control network routing and isolation.',
+      'Implemented core AWS services (S3, IAM, RDS, CloudWatch) for storage, identity and access management, managed databases, and monitoring.',
     ],
     accent: 'cyan',
   },
@@ -89,9 +89,10 @@ export const EXPERIENCE: ExperienceItem[] = [
     role: 'Python Full Stack Developer Intern',
     period: 'Nov 2025 – Feb 2026',
     bullets: [
-      'Developed an AI-powered mock interview platform with voice practice, generated questions, and automated feedback.',
-      'Built a restaurant ordering and billing application using React, FastAPI, and SQL.',
-      'Contributed to a learning management system with courses, lectures, assignments, quizzes, and progress tracking.',
+      'Developed an AI-powered mock interview platform with voice-based practice, AI-generated questions, and automated performance feedback.',
+      'Built a restaurant ordering and billing application using React.js, FastAPI, and SQL, featuring login, menu management, coupon codes, order processing, and automatic bill generation.',
+      'Contributed to a Learning Management System (LMS) with course management, video lectures, assignments, quizzes, and student progress tracking.',
+      'Collaborated with developers to integrate frontend and backend features across the mock interview, restaurant, and LMS applications.',
     ],
     accent: 'warm',
   },
@@ -101,9 +102,10 @@ export const EXPERIENCE: ExperienceItem[] = [
     role: 'Data Engineer / Data Analyst Intern',
     period: 'Feb 2025 – May 2025',
     bullets: [
-      'Cleaned and structured datasets in collaboration with project stakeholders.',
-      'Built Python and SQL data pipelines for POS and customer feedback data.',
-      'Delivered Power BI dashboards and analyzed student feedback, sales, and returns.',
+      'Worked with the project team and Texas A&M University–Commerce (TAMUC) stakeholders to clean and structure datasets for downstream analysis.',
+      'Built data pipelines using Python and SQL to consolidate raw point-of-sale (POS) and customer feedback data into analytics-ready models, removing manual reporting.',
+      'Delivered Power BI dashboards for academic and sales monitoring to support faster, data-driven decisions.',
+      'Analyzed student feedback, sales, and return data to uncover trends, low-margin items, and actionable insights.',
     ],
     accent: 'cyan',
   },
@@ -113,9 +115,10 @@ export const EXPERIENCE: ExperienceItem[] = [
     role: 'Full Stack Developer Intern',
     period: 'Oct 2023 – Nov 2023',
     bullets: [
-      'Worked on a motorcycle parts and service booking platform.',
-      'Built admin features for managing orders, inventory, and customer requests.',
-      'Improved responsive layout design and site navigation.',
+      'Delivered an online platform for selling motorcycle parts and booking services, covering product listings, inventory updates, order management, and service scheduling.',
+      'Built admin features to track orders, maintain stock details, and handle customer requests.',
+      'Improved site design, navigation, and responsiveness across desktop, tablet, and mobile devices.',
+      'Collaborated with the team to refine platform features, admin tools, and design improvements.',
     ],
     accent: 'warm',
   },
@@ -126,7 +129,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: 'languages',
     title: 'Languages',
     subtitle: 'Core programming, querying & web foundations',
-    items: ['Python', 'SQL', 'Java', 'C', 'TypeScript', 'HTML/CSS'],
+    items: ['Python 3', 'SQL', 'Java', 'C', 'TypeScript', 'HTML/CSS'],
   },
   {
     id: 'ai-data',
@@ -134,20 +137,20 @@ export const SKILL_GROUPS: SkillGroup[] = [
     subtitle: 'Modeling, retrieval workflows & analytics',
     items: [
       'PyTorch',
-      'scikit-learn',
+      'Scikit-learn',
       'NumPy',
       'Pandas',
       'Matplotlib',
       'Seaborn',
       'Power BI',
-      'Deep learning',
+      'Deep Learning',
       'CNNs',
-      'Computer vision',
+      'Computer Vision',
       'RAG',
       'LLMs',
-      'Prompt engineering',
-      'ETL',
-      'Automated data pipelines',
+      'Prompt Engineering',
+      'ETL Workflows',
+      'Automated Data Pipelines',
     ],
   },
   {
@@ -155,7 +158,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     title: 'Web & Cloud',
     subtitle: 'Full-stack delivery, automation & AWS infrastructure',
     items: [
-      'React',
+      'React.js',
       'FastAPI',
       'REST APIs',
       'WebSocket',
@@ -166,7 +169,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'Apache',
       'MySQL',
       'Git',
-      'GitHub Actions',
+      'GitHub Actions (CI/CD)',
     ],
   },
 ];
@@ -175,9 +178,9 @@ export const EDUCATION: EducationItem[] = [
   {
     id: 'uob-dubai',
     institution: 'University of Birmingham',
-    degree: 'MSc Artificial Intelligence and Machine Learning',
+    degree: 'MSc in Artificial Intelligence and Machine Learning',
     location: 'Dubai, UAE',
-    period: 'Sep 2026 – Present',
+    period: 'Sept 2026 – Present',
     status: 'Current',
   },
   {
@@ -188,6 +191,24 @@ export const EDUCATION: EducationItem[] = [
     period: 'Dec 2021 – Oct 2025',
   },
 ];
+
+export const TECHNICAL_EXPERTISE = [
+  'Python',
+  'Java',
+  'C',
+  'SQL',
+  'Machine Learning',
+  'NumPy',
+  'Pandas',
+  'React',
+  'FastAPI',
+  'AWS',
+  'Azure',
+  'Git',
+  'Generative AI',
+  'RAG',
+  'n8n',
+] as const;
 
 export const CREDENTIALS: CredentialItem[] = [
   {
@@ -203,10 +224,22 @@ export const CREDENTIALS: CredentialItem[] = [
     kind: 'Certification',
   },
   {
-    id: 'ncc-leader',
-    title: 'National Cadet Corps Leader',
-    issuer: 'National Cadet Corps',
+    id: 'ncc-c',
+    title: 'NCC C Certificate · National Cadet Corps Leader',
+    issuer: 'MVJ College of Engineering',
     kind: 'Leadership',
+  },
+  {
+    id: 'basketball',
+    title: 'National-Level Basketball Participation',
+    issuer: 'Competitive Sports Achievement',
+    kind: 'Leadership',
+  },
+  {
+    id: 'mvj-cgpa',
+    title: 'Undergraduate CGPA: 7.33 / 10',
+    issuer: 'B.E. Electronics & Communication · MVJCE',
+    kind: 'Certification',
   },
 ];
 
@@ -221,10 +254,10 @@ export const ACTIVITIES: ActivityItem[] = [
   },
   {
     id: 'rta-hackathon',
-    organization: 'RTA AI Hackathon, Dubai',
+    organization: 'RTA AI Hackathon, Dubai, UAE',
     role: 'Participant · Transit Route Optimization',
     period: '2026',
     description:
-      'Developed a bus route optimization model to identify sharp passenger-load drops and support earlier return trips; recognized by the RTA IT team and judges for feasibility and cost efficiency.',
+      'Developed a bus route optimization model that detects stops where passenger load falls sharply on long routes, enabling early U-turns to the start point for higher frequency, less crowding, and lower fuel use. Recognized by the RTA IT team and judges for its feasibility and cost efficiency.',
   },
 ];

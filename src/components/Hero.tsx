@@ -1,377 +1,218 @@
 import { useRef, type PointerEvent } from 'react';
-import { ArrowDownRight, ArrowUpRight, Cloud, Cpu, Database } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { SITE_CONFIG } from '../../site.config';
 import { GitHubMark, LinkedInMark } from './Icons';
 
 export function Hero() {
-  const cardRef = useRef<HTMLDivElement | null>(null);
+  const hwRef = useRef<HTMLDivElement | null>(null);
 
-  const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
-    const node = cardRef.current;
-    if (!node) return;
-    if (e.pointerType !== 'mouse') return;
+  const onMove = (e: PointerEvent<HTMLElement>) => {
+    const node = hwRef.current;
+    if (!node || e.pointerType !== 'mouse') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const rect = node.getBoundingClientRect();
+    const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
-
-    node.style.setProperty('--tilt-x', `${(-y * 5.2).toFixed(2)}deg`);
-    node.style.setProperty('--tilt-y', `${(x * 5.8).toFixed(2)}deg`);
+    node.style.setProperty('--tilt-x', `${(-y * 9).toFixed(2)}deg`);
+    node.style.setProperty('--tilt-y', `${(x * 11).toFixed(2)}deg`);
   };
 
-  const handlePointerLeave = () => {
-    const node = cardRef.current;
+  const onLeave = () => {
+    const node = hwRef.current;
     if (!node) return;
     node.style.setProperty('--tilt-x', '0deg');
     node.style.setProperty('--tilt-y', '0deg');
   };
 
   return (
-    <section id="top" className="hero" aria-labelledby="hero-heading">
-      <div className="container hero-grid">
-        <div>
-          <div className="hero-status">
-            <span className="hero-status-dot" aria-hidden="true" />
-            <span>MSc AI &amp; ML · University of Birmingham Dubai</span>
+    <section
+      id="top"
+      className="axon-hero"
+      aria-labelledby="hero-heading"
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+    >
+      <div className="shell">
+        <div className="hero-top-grid">
+          <div className="hero-left-rail">
+            <div className="hero-rail-note">
+              <span className="sq-dot" aria-hidden="true" />
+              <span>
+                MSc AI &amp; ML student at University of Birmingham Dubai.
+                Building across AI applications, data pipelines, and AWS cloud
+                infrastructure.
+              </span>
+            </div>
+            <div className="mono-label" style={{ color: 'var(--ink-muted)' }}>
+              SYS // 01 — DUBAI, UAE
+            </div>
           </div>
 
-          <h1 id="hero-heading" className="hero-title">
-            Building intelligent systems across{' '}
-            <span className="hero-title-accent">AI, data, and cloud.</span>
-          </h1>
+          <div className="hero-center-stage" style={{ perspective: '900px' }}>
+            <h1 id="hero-heading" className="display-wide hero-headline-upper">
+              Build
+              <br />
+              Intelligent
+              <br />
+              Systems
+            </h1>
 
-          <p className="hero-description">
-            I’m Mohammad Rehan, an MSc Artificial Intelligence and Machine Learning
-            student at the University of Birmingham Dubai, with hands-on experience in
-            AI applications, data pipelines, and AWS cloud infrastructure.
-          </p>
+            {/* Tactile isometric industrial AI/compute switch hardware motif */}
+            <div ref={hwRef} className="hero-hardware-float" aria-hidden="true">
+              <svg viewBox="0 0 420 230" fill="none">
+                <defs>
+                  <linearGradient id="casingTop" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#F5F3EE" />
+                    <stop offset="100%" stopColor="#D7D3CA" />
+                  </linearGradient>
+                  <linearGradient id="casingSide" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#C4C0B7" />
+                    <stop offset="100%" stopColor="#9A958C" />
+                  </linearGradient>
+                  <linearGradient id="orangeBezel" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#FF7128" />
+                    <stop offset="100%" stopColor="#E64A00" />
+                  </linearGradient>
+                  <linearGradient id="cableMetal" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#6D6D73" />
+                    <stop offset="50%" stopColor="#2A2A2E" />
+                    <stop offset="100%" stopColor="#4F4F55" />
+                  </linearGradient>
+                </defs>
 
-          <div className="hero-cta-row">
-            <a href="#projects" className="btn btn-primary">
-              <span>Explore my work</span>
-              <ArrowDownRight size={17} aria-hidden="true" />
-            </a>
-            <a href="#contact" className="btn btn-secondary">
-              <span>Get in touch</span>
-            </a>
+                {/* Two armored braided input cables entering from left */}
+                <path d="M-12 128 C 36 128, 70 118, 128 112" stroke="#1E1E22" strokeWidth="18" strokeLinecap="round" />
+                <path d="M-12 128 C 36 128, 70 118, 128 112" stroke="#FF5500" strokeWidth="2.4" className="cable-pulse" />
+                <path d="M-12 162 C 42 162, 82 146, 138 136" stroke="#29292E" strokeWidth="16" strokeLinecap="round" />
+                <path d="M-12 162 C 42 162, 82 146, 138 136" stroke="#F4D35E" strokeWidth="1.8" strokeDasharray="8 16" className="cable-pulse" />
+
+                {/* Metal connector collars */}
+                <g transform="rotate(-8 132 114)">
+                  <rect x="114" y="100" width="34" height="24" rx="4" fill="url(#cableMetal)" />
+                  <rect x="130" y="99" width="6" height="26" fill="#FF5500" />
+                </g>
+                <g transform="rotate(-12 142 138)">
+                  <rect x="124" y="126" width="32" height="22" rx="4" fill="url(#cableMetal)" />
+                  <rect x="140" y="125" width="5" height="24" fill="#B5B5BC" />
+                </g>
+
+                {/* Ground contact shadow */}
+                <ellipse cx="242" cy="196" rx="116" ry="20" fill="rgba(17,17,19,0.18)" />
+
+                {/* Extruded cream industrial enclosure */}
+                <path d="M148 92 L252 38 L352 78 L352 148 L244 202 L148 160 Z" fill="url(#casingSide)" />
+                <path d="M148 92 L252 38 L352 78 L244 134 Z" fill="url(#casingTop)" stroke="#B7B2A8" strokeWidth="1" />
+
+                {/* Red anodized cooling fins on left face */}
+                {[0, 1, 2, 3].map((i) => (
+                  <path
+                    key={i}
+                    d={`M${158 + i * 7} ${118 + i * 3} L${158 + i * 7} ${156 + i * 3}`}
+                    stroke="#D9381E"
+                    strokeWidth="3.5"
+                    strokeLinecap="round"
+                  />
+                ))}
+
+                {/* Signal Orange recessed bezel plate */}
+                <path d="M180 86 L252 50 L322 78 L248 118 Z" fill="url(#orangeBezel)" />
+                <path d="M188 86 L252 54 L314 78 L248 112 Z" fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth="1" />
+
+                {/* Metallic toggle switch stem + flip guard */}
+                <ellipse cx="251" cy="84" rx="18" ry="10" fill="#B5B5BC" stroke="#5A5A60" strokeWidth="1.2" />
+                <path d="M245 82 L257 82 L254 50 L248 50 Z" fill="#F4F4F6" stroke="#71717A" strokeWidth="1" />
+                <circle cx="251" cy="48" r="7" fill="#E4E4E7" stroke="#52525B" strokeWidth="1" />
+
+                {/* Translucent polycarbonate guard frame */}
+                <path
+                  d="M214 78 L252 59 L288 74 L288 94 L248 112 L214 98 Z"
+                  fill="rgba(255,255,255,0.18)"
+                  stroke="rgba(255,255,255,0.75)"
+                  strokeWidth="1.2"
+                />
+
+                {/* Micro serial badge engraved on front right bevel */}
+                <text
+                  x="0"
+                  y="0"
+                  fill="#404047"
+                  fontSize="8.5"
+                  fontFamily="ui-monospace, monospace"
+                  fontWeight="700"
+                  letterSpacing="0.8"
+                  transform="translate(258, 174) skewY(-26)"
+                >
+                  MR-01 // AI
+                </text>
+              </svg>
+            </div>
           </div>
 
-          <div className="hero-social-row" aria-label="External profiles">
-            <a
-              href={SITE_CONFIG.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-link"
-              aria-label="Visit Mohammad Rehan on GitHub (opens in new tab)"
-            >
-              <GitHubMark />
-              <span>GitHub</span>
-              <ArrowUpRight size={14} className="social-link-arrow" aria-hidden="true" />
-            </a>
-            <a
-              href={SITE_CONFIG.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-link"
-              aria-label="Visit Mohammad Rehan on LinkedIn (opens in new tab)"
-            >
-              <LinkedInMark />
-              <span>LinkedIn</span>
-              <ArrowUpRight size={14} className="social-link-arrow" aria-hidden="true" />
-            </a>
+          <div className="hero-right-rail">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span>ARCH // V2</span>
+              <span className="sq-dot" aria-hidden="true" />
+            </div>
+            <div>
+              <div style={{ color: 'var(--ink-primary)', fontWeight: 600 }}>AI · DATA · CLOUD</div>
+              <div style={{ marginTop: '0.2rem' }}>PYTORCH · SQL · AWS</div>
+            </div>
           </div>
         </div>
 
-        <div
-          className="hero-visual-wrap"
-          onPointerMove={handlePointerMove}
-          onPointerLeave={handlePointerLeave}
-        >
-          <div ref={cardRef} className="hero-visual-card">
-            <div className="hero-visual-header">
-              <span>Systems Topology</span>
-              <span className="hero-visual-badge">AI · DATA · CLOUD</span>
+        {/* Diagonal hatched wireframe band slicing through the hero */}
+        <div className="hero-hatch-wrap">
+          <div className="hatch-band" aria-hidden="true" />
+        </div>
+
+        <div className="hero-bottom-grid">
+          <div className="split-cta-cell">
+            <a href="#projects" className="split-cta">
+              <span className="split-cta-plus" aria-hidden="true">
+                +
+              </span>
+              <span className="split-cta-text">
+                <span className="split-cta-main">Explore my work</span>
+                <span className="split-cta-sub">08 Projects · Case Studies</span>
+              </span>
+            </a>
+          </div>
+
+          <div className="hero-headline-lower">
+            <div className="display-wide">
+              Human
+              <br />
+              Readable
             </div>
-
-            <svg
-              className="hero-svg"
-              viewBox="0 0 420 290"
-              fill="none"
-              role="img"
-              aria-label="Connected diagram illustrating how AI and machine learning models, data pipelines, and cloud infrastructure operate together."
-            >
-              <defs>
-                <linearGradient id="edgeCyan" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.8" />
-                  <stop offset="100%" stopColor="#60A5FA" stopOpacity="0.28" />
-                </linearGradient>
-                <linearGradient id="edgeWarm" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.55" />
-                  <stop offset="100%" stopColor="#E5B97C" stopOpacity="0.72" />
-                </linearGradient>
-                <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.28" />
-                  <stop offset="100%" stopColor="#38BDF8" stopOpacity="0" />
-                </radialGradient>
-              </defs>
-
-              {/* Subtle orbital rings */}
-              <ellipse
-                cx="210"
-                cy="145"
-                rx="168"
-                ry="108"
-                stroke="#FFFFFF"
-                strokeOpacity="0.06"
-                strokeWidth="1"
-              />
-              <ellipse
-                cx="210"
-                cy="145"
-                rx="116"
-                ry="74"
-                stroke="#38BDF8"
-                strokeOpacity="0.12"
-                strokeWidth="1"
-                strokeDasharray="3 6"
-              />
-
-              {/* Central glow */}
-              <circle cx="210" cy="145" r="78" fill="url(#coreGlow)" />
-
-              {/* Connected data paths */}
-              <g strokeWidth="1.5" strokeLinecap="round">
-                <path
-                  d="M90 88 C 145 92, 165 118, 210 145"
-                  stroke="url(#edgeCyan)"
-                  className="hero-flow-line"
-                />
-                <path
-                  d="M332 82 C 282 96, 250 118, 210 145"
-                  stroke="url(#edgeWarm)"
-                  className="hero-flow-line"
-                />
-                <path
-                  d="M114 216 C 154 198, 178 175, 210 145"
-                  stroke="url(#edgeCyan)"
-                  className="hero-flow-line"
-                />
-                <path
-                  d="M318 212 C 276 196, 248 172, 210 145"
-                  stroke="url(#edgeWarm)"
-                  className="hero-flow-line"
-                />
-                <path
-                  d="M90 88 L332 82"
-                  stroke="#FFFFFF"
-                  strokeOpacity="0.08"
-                />
-                <path
-                  d="M114 216 L318 212"
-                  stroke="#FFFFFF"
-                  strokeOpacity="0.08"
-                />
-              </g>
-
-              {/* Center core node */}
-              <circle
-                cx="210"
-                cy="145"
-                r="34"
-                stroke="#38BDF8"
-                strokeOpacity="0.28"
-                strokeWidth="1"
-                className="hero-pulse-ring"
-              />
-              <circle
-                cx="210"
-                cy="145"
-                r="24"
-                fill="#0D1727"
-                stroke="#38BDF8"
-                strokeOpacity="0.65"
-                strokeWidth="1.4"
-              />
-              <circle cx="210" cy="145" r="5" fill="#7DD3FC" />
-
-              {/* AI / ML Node (Top-left) */}
-              <g transform="translate(90, 88)">
-                <rect
-                  x="-48"
-                  y="-22"
-                  width="96"
-                  height="44"
-                  rx="12"
-                  fill="#0B1320"
-                  stroke="rgba(56, 189, 248, 0.42)"
-                />
-                <circle cx="-30" cy="0" r="4" fill="#38BDF8" />
-                <text
-                  x="-18"
-                  y="-3"
-                  fill="#F5F7FA"
-                  fontSize="11"
-                  fontWeight="600"
-                  fontFamily="system-ui, sans-serif"
-                >
-                  AI / ML
-                </text>
-                <text
-                  x="-18"
-                  y="11"
-                  fill="#8C9BB0"
-                  fontSize="8.5"
-                  fontFamily="ui-monospace, monospace"
-                >
-                  CNNs · RAG
-                </text>
-              </g>
-
-              {/* Cloud Node (Top-right) */}
-              <g transform="translate(328, 82)">
-                <rect
-                  x="-52"
-                  y="-22"
-                  width="104"
-                  height="44"
-                  rx="12"
-                  fill="#0B1320"
-                  stroke="rgba(229, 185, 124, 0.42)"
-                />
-                <circle cx="-34" cy="0" r="4" fill="#E5B97C" />
-                <text
-                  x="-22"
-                  y="-3"
-                  fill="#F5F7FA"
-                  fontSize="11"
-                  fontWeight="600"
-                  fontFamily="system-ui, sans-serif"
-                >
-                  Cloud
-                </text>
-                <text
-                  x="-22"
-                  y="11"
-                  fill="#8C9BB0"
-                  fontSize="8.5"
-                  fontFamily="ui-monospace, monospace"
-                >
-                  AWS · VPC
-                </text>
-              </g>
-
-              {/* Data Pipelines Node (Bottom-left) */}
-              <g transform="translate(106, 214)">
-                <rect
-                  x="-54"
-                  y="-22"
-                  width="108"
-                  height="44"
-                  rx="12"
-                  fill="#0B1320"
-                  stroke="rgba(96, 165, 250, 0.36)"
-                />
-                <circle cx="-36" cy="0" r="4" fill="#60A5FA" />
-                <text
-                  x="-24"
-                  y="-3"
-                  fill="#F5F7FA"
-                  fontSize="11"
-                  fontWeight="600"
-                  fontFamily="system-ui, sans-serif"
-                >
-                  Data
-                </text>
-                <text
-                  x="-24"
-                  y="11"
-                  fill="#8C9BB0"
-                  fontSize="8.5"
-                  fontFamily="ui-monospace, monospace"
-                >
-                  SQL · ETL · BI
-                </text>
-              </g>
-
-              {/* Product APIs Node (Bottom-right) */}
-              <g transform="translate(318, 212)">
-                <rect
-                  x="-54"
-                  y="-22"
-                  width="108"
-                  height="44"
-                  rx="12"
-                  fill="#0B1320"
-                  stroke="rgba(255, 255, 255, 0.18)"
-                />
-                <circle cx="-36" cy="0" r="4" fill="#7DD3FC" />
-                <text
-                  x="-24"
-                  y="-3"
-                  fill="#F5F7FA"
-                  fontSize="11"
-                  fontWeight="600"
-                  fontFamily="system-ui, sans-serif"
-                >
-                  Products
-                </text>
-                <text
-                  x="-24"
-                  y="11"
-                  fill="#8C9BB0"
-                  fontSize="8.5"
-                  fontFamily="ui-monospace, monospace"
-                >
-                  React · APIs
-                </text>
-              </g>
-
-              {/* Corner micro labels */}
-              <text
-                x="14"
-                y="278"
-                fill="#5A687D"
-                fontSize="8.5"
-                fontFamily="ui-monospace, monospace"
+            <div className="hero-micro-links">
+              <a href="#contact">
+                <span>Get in touch</span>
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+              <a
+                href={SITE_CONFIG.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Mohammad Rehan on GitHub (opens in new tab)"
               >
-                DUBAI, UAE
-              </text>
-              <text
-                x="406"
-                y="278"
-                textAnchor="end"
-                fill="#5A687D"
-                fontSize="8.5"
-                fontFamily="ui-monospace, monospace"
+                <GitHubMark width={13} height={13} />
+                <span>GitHub</span>
+              </a>
+              <a
+                href={SITE_CONFIG.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Mohammad Rehan on LinkedIn (opens in new tab)"
               >
-                SYSTEMS OVERVIEW
-              </text>
-            </svg>
-
-            <div className="hero-visual-legend">
-              <div className="legend-pill">
-                <div className="legend-title">
-                  <Cpu size={13} color="#38BDF8" aria-hidden="true" />
-                  <span>AI / ML</span>
-                </div>
-                <div className="legend-sub">PyTorch &amp; RAG</div>
-              </div>
-              <div className="legend-pill">
-                <div className="legend-title">
-                  <Database size={13} color="#60A5FA" aria-hidden="true" />
-                  <span>Data</span>
-                </div>
-                <div className="legend-sub">SQL &amp; ETL</div>
-              </div>
-              <div className="legend-pill">
-                <div className="legend-title">
-                  <Cloud size={13} color="#E5B97C" aria-hidden="true" />
-                  <span>Cloud</span>
-                </div>
-                <div className="legend-sub">AWS &amp; CI/CD</div>
-              </div>
+                <LinkedInMark width={13} height={13} />
+                <span>LinkedIn</span>
+              </a>
             </div>
+          </div>
+
+          <div className="hero-meta-corner">
+            <span>25.2°N · 55.3°E</span>
+            <span className="sq-dot" aria-hidden="true" />
           </div>
         </div>
       </div>

@@ -1,78 +1,74 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Download, Menu, X } from 'lucide-react';
 import { SITE_CONFIG } from '../../site.config';
-import { NAV_LINKS } from '../data/profile';
+
+const LINKS = [
+  { id: 'platform', label: 'Platform' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'contact', label: 'Contact' },
+] as const;
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeId, setActiveId] = useState<string>('');
-
+  const [activeId, setActiveId] = useState('');
   const cvHref = `${import.meta.env.BASE_URL}${SITE_CONFIG.cvFilename}`;
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 18);
+      if (window.scrollY < 140) setActiveId('');
     };
-    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
-    const sectionIds = NAV_LINKS.map((l) => l.id);
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-
-    if (elements.length === 0 || !('IntersectionObserver' in window)) return;
-
+    const els = LINKS.map((l) => document.getElementById(l.id)).filter(
+      (el): el is HTMLElement => el !== null,
+    );
+    if (els.length === 0 || !('IntersectionObserver' in window)) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
+        if (window.scrollY < 140) {
+          setActiveId('');
+          return;
+        }
+        const vis = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id);
-        }
+        if (vis[0]?.target.id) setActiveId(vis[0].target.id);
       },
-      { rootMargin: '-32% 0px -54% 0px', threshold: [0.05, 0.25, 0.5] },
+      { rootMargin: '-28% 0px -56% 0px', threshold: [0.05, 0.25, 0.5] },
     );
-
-    elements.forEach((el) => observer.observe(el));
+    els.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
+    const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMenuOpen(false);
     };
     document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = '';
-      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keydown', onKey);
     };
   }, [menuOpen]);
 
-  const handleLinkClick = () => {
-    setMenuOpen(false);
-  };
-
   return (
     <>
-      <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
-        <div className="container nav-inner">
-          <a href="#top" className="brand" aria-label="Mohammad Rehan — back to top">
-            <span className="brand-mark" aria-hidden="true">
-              MR
-            </span>
-            <span>{SITE_CONFIG.fullName}</span>
+      <header className="site-header">
+        <div className="shell nav-grid">
+          <a href="#top" className="brand-lockup" aria-label="Mohammad Rehan — back to top">
+            <span className="brand-box">rehan</span>
+            <span className="brand-sub">AI/ML · Cloud</span>
           </a>
 
-          <nav className="desktop-nav" aria-label="Primary navigation">
-            {NAV_LINKS.map((link) => (
+          <nav className="nav-right-group" aria-label="Primary navigation">
+            {LINKS.map((link) => (
               <a
                 key={link.id}
                 href={`#${link.id}`}
@@ -82,19 +78,16 @@ export function Navbar() {
                 {link.label}
               </a>
             ))}
-          </nav>
-
-          <div className="nav-actions">
             <a
               href={cvHref}
               download={SITE_CONFIG.cvFilename}
-              className="btn btn-cv"
-              aria-label="Download CV (placeholder PDF — replace with your actual CV)"
+              className="nav-cta-btn"
+              aria-label="Download Mohammad Rehan's CV (PDF)"
             >
-              <Download size={15} aria-hidden="true" />
+              <Download size={12} aria-hidden="true" />
               <span>Download CV</span>
             </a>
-          </div>
+          </nav>
 
           <button
             type="button"
@@ -102,9 +95,9 @@ export function Navbar() {
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
-            onClick={() => setMenuOpen((open) => !open)}
+            onClick={() => setMenuOpen((o) => !o)}
           >
-            {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+            {menuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           </button>
         </div>
       </header>
@@ -115,28 +108,28 @@ export function Navbar() {
         aria-label="Mobile navigation"
         aria-hidden={!menuOpen}
       >
-        {NAV_LINKS.map((link) => (
+        {LINKS.map((link) => (
           <a
             key={link.id}
             href={`#${link.id}`}
             className={`mobile-nav-link${activeId === link.id ? ' is-active' : ''}`}
             tabIndex={menuOpen ? 0 : -1}
-            onClick={handleLinkClick}
+            onClick={() => setMenuOpen(false)}
           >
             <span>{link.label}</span>
             <ArrowUpRight size={18} aria-hidden="true" />
           </a>
         ))}
-
-        <div className="mobile-drawer-footer">
+        <div style={{ marginTop: '1.5rem' }}>
           <a
             href={cvHref}
             download={SITE_CONFIG.cvFilename}
-            className="btn btn-cv"
+            className="nav-cta-btn"
+            style={{ width: '100%', justifyContent: 'center', height: '46px' }}
             tabIndex={menuOpen ? 0 : -1}
-            onClick={handleLinkClick}
+            onClick={() => setMenuOpen(false)}
           >
-            <Download size={16} aria-hidden="true" />
+            <Download size={14} aria-hidden="true" />
             <span>Download CV</span>
           </a>
         </div>
