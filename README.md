@@ -1,5 +1,7 @@
 # Mohammad Rehan — Personal Portfolio
 
+**Live Website:** [https://zoroluf.github.io/Mohammad-Rehan-portfolio/](https://zoroluf.github.io/Mohammad-Rehan-portfolio/)
+
 A responsive, accessible engineering portfolio built with **React**, **TypeScript**, and **Vite**, configured for free static hosting on **GitHub Pages** with no backend, database, paid service, or external API dependency.
 
 ## Local Development
