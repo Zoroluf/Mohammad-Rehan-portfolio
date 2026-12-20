@@ -1,0 +1,60 @@
+:root {
+  /* Deep obsidian-navy palette */
+  --bg-canvas: #06090f;
+  --bg-surface: #0b101a;
+  --bg-elevated: #0f1624;
+  --bg-card: rgba(13, 19, 31, 0.72);
+  --bg-card-hover: rgba(17, 25, 40, 0.88);
+  --bg-glass: rgba(8, 12, 20, 0.72);
+
+  /* Crisp hairline borders */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-soft: rgba(255, 255, 255, 0.12);
+  --border-accent: rgba(56, 189, 248, 0.34);
+  --border-warm: rgba(229, 185, 124, 0.34);
+
+  /* Typography colors (high contrast on dark) */
+  --text-primary: #f5f7fa;
+  --text-secondary: #a4b0c2;
+  --text-muted: #7a879c;
+
+  /* Restrained electric cyan & subtle warm highlight */
+  --accent-cyan: #38bdf8;
+  --accent-cyan-bright: #7dd3fc;
+  --accent-cyan-soft: rgba(56, 189, 248, 0.12);
+  --accent-blue: #60a5fa;
+  --accent-warm: #e5b97c;
+  --accent-warm-soft: rgba(229, 185, 124, 0.11);
+  --accent-emerald: #34d399;
+
+  /* Font stacks with Apple-native fallback */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display',
+    'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+
+  /* Spacing & sizing */
+  --container-max: 1180px;
+  --nav-height: 68px;
+  --section-pad-y: clamp(4.75rem, 9vw, 8rem);
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-med: 320ms;
+  --dur-slow: 600ms;
+
+  /* Elevation */
+  --shadow-card: 0 18px 42px -28px rgba(0, 0, 0, 0.85);
+  --shadow-card-hover: 0 26px 56px -26px rgba(0, 0, 0, 0.92),
+    0 0 0 1px rgba(56, 189, 248, 0.12);
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="76%" cy="32%" r="52%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
+      <stop offset="55%" stop-color="#1E3A5F" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#06090F" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#E5B97C" stop-opacity="0.5" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#06090F" />
+  <rect width="1200" height="630" fill="url(#glow)" />
+  <g stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1">
+    <path d="M0 126h1200M0 252h1200M0 378h1200M0 504h1200" />
+    <path d="M200 0v630M400 0v630M600 0v630M800 0v630M1000 0v630" />
+  </g>
+  <g stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1.5" fill="none">
+    <path d="M820 220L950 160L1060 270L980 410L820 380Z" />
+    <path d="M950 160L980 410M820 220L1060 270" stroke-opacity="0.18" />
+  </g>
+  <circle cx="820" cy="220" r="8" fill="#38BDF8" />
+  <circle cx="950" cy="160" r="6" fill="#F5F7FA" />
+  <circle cx="1060" cy="270" r="7" fill="#38BDF8" />
+  <circle cx="980" cy="410" r="6" fill="#E5B97C" />
+  <circle cx="820" cy="380" r="5" fill="#F5F7FA" />
+  <rect x="88" y="182" width="64" height="3" rx="1.5" fill="url(#line)" />
+  <text x="88" y="264" fill="#F5F7FA" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="68" font-weight="600" letter-spacing="-2">
+    Mohammad Rehan
+  </text>
+  <text x="88" y="330" fill="#9AA6B8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="30" font-weight="400">
+    Building intelligent systems across AI, data, and cloud.
+  </text>
+  <text x="88" y="402" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="18" letter-spacing="1.5">
+    MSC AI &amp; ML · UNIVERSITY OF BIRMINGHAM DUBAI
+  </text>
+</svg>
